@@ -11,11 +11,19 @@ ENTRY = 'The Seven-Day Desk-Break Plan — 5 minutes a day, no equipment\nOne ro
 # Kept tight because an exact tie on Judge win rate goes to the smaller text.
 
 MAX_CHARS = 1000
+# The gate is on characters, but the entry is exactly 1000 bytes too:
+# 18 multi-byte characters (em dashes, etc.) account for the 18-byte gap,
+# so enforcing the byte count as well keeps that margin visible.
+MAX_BYTES = 1000
 
 
 def main():
-    assert 1 <= len(ENTRY) <= MAX_CHARS, f"char count {len(ENTRY)}"
+    n_chars = len(ENTRY)
+    n_bytes = len(ENTRY.encode("utf-8"))
+    assert 1 <= n_chars <= MAX_CHARS, f"char count {n_chars}"
+    assert 1 <= n_bytes <= MAX_BYTES, f"byte count {n_bytes}"
     assert ENTRY.strip(), "must not be only whitespace"
+    print(f"entry: {n_chars} chars / {n_bytes} bytes (gate: {MAX_CHARS} chars, {MAX_BYTES} bytes)")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
